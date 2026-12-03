@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { auth } from '@/auth'
+import LogoutButton from '@/components/logout-button'
 
 export default async function Navbar() {
   
@@ -45,6 +46,11 @@ export default async function Navbar() {
                     أحدث المقالات
                   </Link>
                 </li>
+                <li>
+                  <Link href="/articles" className="block rounded-lg px-4 py-2.5 text-sm text-slate-700 transition hover:bg-slate-100 hover:text-slate-950">
+                    جميع المقالات
+                  </Link>
+                </li>
                
                 <li className="border-t border-slate-100 mt-1 pt-1">
                   <Link href="/blog/new" className="block rounded-lg px-4 py-2.5 text-sm font-semibold text-blue-600 transition hover:bg-blue-50 hover:text-blue-700">
@@ -70,10 +76,14 @@ export default async function Navbar() {
               </li>
             </>
           ) : (
-            
-            <li className="text-sm text-slate-600 font-medium">
-              أهلاً، {session.user?.name || "مستخدم"}
-            </li>
+            <>
+              <li className="text-sm text-slate-600 font-medium">
+                أهلاً، {session.user?.name || "مستخدم"}
+              </li>
+              <li>
+                <LogoutButton />
+              </li>
+            </>
           )}
 
           <li>

@@ -23,6 +23,7 @@ const Footer = () => {
             <li><Link href="/" className="transition hover:text-amber-300">الرئيسية</Link></li>
             <li><Link href="/about" className="transition hover:text-amber-300">عن الموقع</Link></li>
             <li><Link href="/#latest-articles" className="transition hover:text-amber-300">أحدث المقالات</Link></li>
+            <li><Link href="/articles" className="transition hover:text-amber-300">جميع المقالات</Link></li>
             <li><Link href="/blog/new" className="transition hover:text-amber-300">اكتب مقالًا</Link></li>
           </ul>
         </div>

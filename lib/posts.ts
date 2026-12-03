@@ -38,6 +38,28 @@ export async function getposts(search: string = "", page: number = 1) {
   }
 }
 
+export async function getallposts() {
+  'use cache';
+  cacheTag('posts');
+  cacheLife('hours');
+
+  try {
+    return await db.post.findMany({
+      orderBy: {
+        createdAt: 'desc',
+      },
+      include: {
+        author: {
+          select: { name: true },
+        },
+      },
+    });
+  } catch (error) {
+    console.error("Error fetching all posts from database:", error);
+    return [];
+  }
+}
+
 export async function getpostbyslug(id: string) {
   'use cache';
   cacheTag('posts');

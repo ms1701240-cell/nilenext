@@ -3,7 +3,7 @@
 import { PostSchema } from "@/lib/Schema/postschema";
 import { db } from "@/lib/db"; // استيراد Prisma Client
 import { auth } from "@/auth";   // استيراد الجلسة لمعرفة المستخدم الحالي
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 
 export type ActionState = {
   success: boolean;
@@ -48,7 +48,8 @@ export async function postaction(prevstate: ActionState, formData: FormData): Pr
       },
     });
 
-    // إعادة تحميل مسار المدونة أو الـ Dashboard لتحديث البيانات المعروضة
+    updateTag("posts");
+    revalidatePath("/");
     revalidatePath("/blog");
     revalidatePath("/dashboard");
 

@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { postaction } from './post-action';
 import { db } from '@/lib/db';
 import { auth } from '@/auth';
+import { revalidatePath, updateTag } from 'next/cache';
 
 // 1. عمل Mock لمكتبة المصادقة وقاعدة البيانات (عشان يبقوا تحت السيطرة)
 vi.mock('@/auth', () => ({
@@ -14,6 +15,11 @@ vi.mock('@/lib/db', () => ({
       create: vi.fn(),
     },
   },
+}));
+
+vi.mock('next/cache', () => ({
+  revalidatePath: vi.fn(),
+  updateTag: vi.fn(),
 }));
 
 describe('postaction Server Action Unit Tests', () => {
@@ -80,6 +86,8 @@ describe('postaction Server Action Unit Tests', () => {
     const result = await postaction({ success: false, message: '' }, formData);
 
     expect(result.success).toBe(true);
+    expect(updateTag).toHaveBeenCalledWith('posts');
+    expect(revalidatePath).toHaveBeenCalledWith('/');
     // بنتأكد إن دالة الإنشاء في بريزما اتنادت بالمعرفات الصح
     expect(db.post.create).toHaveBeenCalledWith(
       expect.objectContaining({
