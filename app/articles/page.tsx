@@ -22,15 +22,15 @@ export default async function ArticlesPage() {
               >
                 {post.createdAt.toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" })}
               </time>
-              <h2 className="mt-3 text-xl font-bold leading-8 text-slate-900">
+              <h2 className="mt-3 flex flex-wrap items-baseline gap-x-2 text-xl font-bold leading-8 text-slate-900">
                 <Link href={`/blog/${post.id}`} className="transition hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
                   {post.title}
                 </Link>
+                <span className="text-sm font-normal text-slate-500">
+                  بقلم {post.author.name || "كاتب من مجتمع Nile"}
+                </span>
               </h2>
               <p className="mt-2 line-clamp-3 text-sm leading-7 text-slate-600">{post.content}</p>
-              <p className="mt-auto border-t border-slate-100 pt-4 text-sm text-slate-600">
-                بقلم: <span className="font-semibold text-slate-800">{post.author.name || "كاتب من مجتمع Nile"}</span>
-              </p>
             </article>
           ))}
         </div>
